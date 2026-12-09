@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+    /* Exact FabGuard brand tokens extracted from /public/assets/aistudio/image_b4809411.png */
+    --fg-teal: #2dc0b5;
+    --fg-teal-light: #3ec1bc;
+    --fg-cyan: #33a4d2;
+    --fg-cobalt: #3b85f4;
+    --fg-emblem-blue: #3e6db3;
+    --fg-ink: #13315c;
+    --fg-tint-soft: #edf9f8;
+    --fg-tint-border: #c4ebe9;
+    --fg-canvas: #f7fafc;
+    --fg-surface: #ffffff;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: var(--fg-canvas);
+    color: var(--fg-ink);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .fg-brand-gradient {
+    background: linear-gradient(90deg, var(--fg-teal) 0%, var(--fg-cyan) 50%, var(--fg-cobalt) 100%);
+  }
+
+  .fg-btn-primary {
+    background: linear-gradient(90deg, #279d95 0%, #2c88b8 52%, #2f6ee0 100%);
+    color: #ffffff;
+  }
+
+  .fg-btn-primary:hover {
+    background: linear-gradient(90deg, #218982 0%, #24749f 52%, #255cc4 100%);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

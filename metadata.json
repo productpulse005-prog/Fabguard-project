@@ -1,0 +1,8 @@
+{
+  "name": "FABGUARD_2.0",
+  "description": "Your neighbourhood\u0027s trusted home-service network. Book verified local electrical, plumbing, and home-care professionals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
