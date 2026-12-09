@@ -54,6 +54,8 @@ export interface CatalogResponse {
   recentVerifiedFeedback: Feedback[];
 }
 
+const API_BASE = ((import.meta as any).env?.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+
 async function apiRequest<T>(url: string, options: RequestInit = {}): Promise<T> {
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
@@ -62,7 +64,8 @@ async function apiRequest<T>(url: string, options: RequestInit = {}): Promise<T>
   if (authToken) {
     headers.Authorization = `Bearer ${authToken}`;
   }
-  const res = await fetch(url, { ...options, headers });
+  const targetUrl = url.startsWith('http') ? url : `${API_BASE}${url}`;
+  const res = await fetch(targetUrl, { ...options, headers });
   const data = await res.json().catch(() => ({}));
   if (!res.ok) {
     throw new Error(data.error || `Request failed (${res.status})`);
